@@ -18,18 +18,12 @@ document.addEventListener("DOMContentLoaded", function () {
         "member-a": {
             name: "ねるねこ",
             message: `さくたん誕生日おめでとう！
-もう3回目だね……早いなってほんとに感じるよ
-
-活動2周年を迎えて、そして2つの『 さくたんの曲』も出せて
-さくたんが思いっきり活動出来てるって感じられてほんとに嬉しいよ！
-
-ファンボのグッズだったりでファンを大切に思って色々頑張ってくれてほんとにありがとう！
-
-さくたんがこれからも楽しく、幸せに過ごせることを心から願ってるよ！
-いつまでもずっと全力で応援してるよ！
-
-誕生日ほんとにおめでとう！
-大好きだよ！`
+            もう3回目だね……早いなってほんとに感じるよ。
+            活動2周年を迎えて、そして2つの『 さくたんの曲』も出せて、さくたんが思いっきり活動出来てるって感じられてほんとに嬉しいよ！
+            ファンボのグッズだったりでファンを大切に思って色々頑張ってくれてほんとにありがとう！
+            さくたんがこれからも楽しく、幸せに過ごせることを心から願ってるよ！
+            いつまでもずっと全力で応援してるよ！
+            誕生日ほんとにおめでとう！大好きだよ！`
         },
 
         "member-b": {
@@ -73,7 +67,7 @@ document.addEventListener("DOMContentLoaded", function () {
             これからもさくなだ王国の国民として尽力します！いつも楽しい時間をありがとう！
             これからも応援してるよ！さくたん大好き！`
 
-        }
+        },
 
     };
 
@@ -111,7 +105,10 @@ document.addEventListener("DOMContentLoaded", function () {
             // 手紙の内容を表示
             letterName.textContent = letter.name;
 
-            letterContent.textContent = letter.message;
+            letterContent.textContent = letter.message
+                .split("\n")
+                .map(line => line.trim())
+                .join("\n");
 
             // 一覧を隠して手紙を表示
             envelopeList.hidden = true;

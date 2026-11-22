@@ -437,7 +437,7 @@ body {
     text-align: left;
 
     /* 文章を自然に折り返す */
-    white-space: normal;
+    white-space: pre-wrap;
     overflow-wrap: break-word;
 }
 
@@ -577,8 +577,8 @@ body {
     /* 左揃え */
     text-align: left;
 
-    /* スクリプト内の改行や空行を詰める */
-    white-space: normal;
+    /* スクリプト内の改行や */
+    white-space: pre-wrap;
     overflow-wrap: break-word;
 }
 
@@ -1182,12 +1182,11 @@ main,
         font-size: 15px;
         line-height: 2;
 
+        white-space: pre-line;
         text-align: left;
-
-        /* スクリプト内の改行・空行を詰める */
-        white-space: normal;
-
-        /* 長い文章も便箋内で折り返す */
+        text-align-last: left;
+        letter-spacing: normal;
+        word-spacing: normal;
         overflow-wrap: anywhere;
         word-break: normal;
     }
@@ -1842,4 +1841,14 @@ main {
     .hero-description {
         font-size: 12px;
     }
+}
+
+#letter-content {
+    white-space: pre-wrap !important;
+    text-align: left !important;
+    text-align-last: left !important;
+    letter-spacing: 0 !important;
+    word-spacing: normal !important;
+    text-indent: 0 !important;
+    overflow-wrap: anywhere;
 }
