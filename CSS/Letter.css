@@ -1839,33 +1839,61 @@ main {
     }
 }
 
-#letter-content {
-    white-space: pre-wrap !important;
-    text-align: left !important;
-    text-align-last: left !important;
-    letter-spacing: 0 !important;
-    word-spacing: normal !important;
-    text-indent: 0 !important;
-    overflow-wrap: anywhere;
-}
-
 
 /* ==============================
-   手紙の横線と文字の行間を調整
+   手紙本文：PC・スマホ共通設定
 ============================== */
 
-/* 便箋本文 */
-.letter-content {
-    line-height: 2em;
+#letter-content {
+    width: 100%;
+    box-sizing: border-box;
 
-    /* 文字の行間に合わせて横線を表示 */
-    background-image: repeating-linear-gradient(to bottom,
-            transparent 0,
-            transparent calc(2em - 1px),
-            #F4E8E3 calc(2em - 1px),
-            #F4E8E3 2em);
+    color: #59444D;
+    font-size: 17px;
+
+    /* 文字の行間 */
+    --letter-line-height: 2em;
+    line-height: var(--letter-line-height);
+
+    /* 改行を表示 */
+    white-space: pre-line;
+
+    /* 文字の配置 */
+    text-align: left;
+    text-align-last: left;
+    text-indent: 0;
+    letter-spacing: normal;
+    word-spacing: normal;
+
+    /* 長い文章の折り返し */
+    overflow-wrap: anywhere;
+    word-break: normal;
+
+    /* 便箋の横線 */
+    background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent calc(var(--letter-line-height) - 1px),
+        #F4E8E3 calc(var(--letter-line-height) - 1px),
+        #F4E8E3 var(--letter-line-height)
+    );
 
     background-position: left top;
-    background-size: 100% 2em;
+    background-size: 100% var(--letter-line-height);
     background-repeat: repeat-y;
+}
+
+/* ==============================
+   スマホ用：文字と行間
+============================== */
+
+@media screen and (max-width: 600px) {
+
+    #letter-content {
+        font-size: 15px;
+
+        /* スマホでは少しゆったり */
+        --letter-line-height: 2.3em;
+    }
+
 }
