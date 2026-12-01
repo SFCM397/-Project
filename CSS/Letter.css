@@ -399,10 +399,6 @@ body {
 
     box-shadow: 0 8px 25px rgba(120, 80, 80, 0.1);
 
-    background-image:
-        repeating-linear-gradient(transparent,
-            transparent 39px,
-            #F4E8E3 40px);
 }
 
 .letter-paper-subtitle {
@@ -1851,4 +1847,25 @@ main {
     word-spacing: normal !important;
     text-indent: 0 !important;
     overflow-wrap: anywhere;
+}
+
+
+/* ==============================
+   手紙の横線と文字の行間を調整
+============================== */
+
+/* 便箋本文 */
+.letter-content {
+    line-height: 2em;
+
+    /* 文字の行間に合わせて横線を表示 */
+    background-image: repeating-linear-gradient(to bottom,
+            transparent 0,
+            transparent calc(2em - 1px),
+            #F4E8E3 calc(2em - 1px),
+            #F4E8E3 2em);
+
+    background-position: left top;
+    background-size: 100% 2em;
+    background-repeat: repeat-y;
 }
